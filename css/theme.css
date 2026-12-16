@@ -1,0 +1,82 @@
+/*
+ * kintone 本体向けのセレクタは、すべてこのファイルに集める。
+ *
+ * - kintone のクラス名（*-gaia、*-cybozu など）は公式に保証されていない。更新で崩れたらここを直す
+ * - cc- で始まるクラスは js/desktop.js が付ける
+ * - html[data-cc~="キー"] は「そのキーに値があるときだけ」の意味。値は --cc-キー に入っている
+ * - :where() で詳細度をそろえているので、後ろに書いた規則が勝つ
+ */
+
+/* ==== 基本 ==== */
+html[data-cc~="baseFontSize"] :where(.control-label-text-gaia, .control-value-gaia, .subtable-gaia, td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { font-size: var(--cc-baseFontSize) !important; }
+
+/* ==== 一覧：見出し行 ==== */
+html[data-cc~="listHeaderBg"] :where(th.recordlist-header-cell-gaia, table.cc-list > thead > tr > th) { background: var(--cc-listHeaderBg) !important; }
+html[data-cc~="listHeaderText"] :where(th.recordlist-header-cell-gaia, table.cc-list > thead > tr > th, .recordlist-header-label-gaia) { color: var(--cc-listHeaderText) !important; }
+html[data-cc~="listHeaderBorder"] :where(th.recordlist-header-cell-gaia, table.cc-list > thead > tr > th) { border-bottom: 2px solid var(--cc-listHeaderBorder) !important; }
+html[data-cc~="listHeaderFontWeight"] :where(th.recordlist-header-cell-gaia, table.cc-list > thead > tr > th, .recordlist-header-label-gaia) { font-weight: var(--cc-listHeaderFontWeight) !important; }
+
+/* ==== 一覧：行（後ろほど優先：縞 < ホバー < 選択中） ==== */
+html[data-cc~="listStripeEnabled"][data-cc~="listRowOddBg"] :where(tr.recordlist-row-gaia:nth-child(odd), table.cc-list > tbody > tr:nth-child(odd)) > td { background: var(--cc-listRowOddBg) !important; }
+html[data-cc~="listStripeEnabled"][data-cc~="listRowEvenBg"] :where(tr.recordlist-row-gaia:nth-child(even), table.cc-list > tbody > tr:nth-child(even)) > td { background: var(--cc-listRowEvenBg) !important; }
+html[data-cc~="listRowHoverBg"][data-cc] :where(tr.recordlist-row-gaia:hover, table.cc-list > tbody > tr:hover) > td { background: var(--cc-listRowHoverBg) !important; }
+/* kintone の一覧に行の選択はないので、操作中（編集中・キーボードの位置）の行を「選択中」とみなす */
+html[data-cc~="listRowSelectedBg"][data-cc] :where(tr.recordlist-row-gaia:focus-within, table.cc-list > tbody > tr:focus-within) > td { background: var(--cc-listRowSelectedBg) !important; }
+html[data-cc~="listRowText"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { color: var(--cc-listRowText) !important; }
+html[data-cc~="listRowBorder"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { border-bottom: 1px solid var(--cc-listRowBorder) !important; }
+html[data-cc~="listRowHeight"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { height: var(--cc-listRowHeight) !important; }
+html[data-cc~="listCellPaddingX"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { padding-left: var(--cc-listCellPaddingX) !important; padding-right: var(--cc-listCellPaddingX) !important; }
+html[data-cc~="listCellPaddingY"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { padding-top: var(--cc-listCellPaddingY) !important; padding-bottom: var(--cc-listCellPaddingY) !important; }
+html[data-cc~="listFontSize"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { font-size: var(--cc-listFontSize) !important; }
+html[data-cc~="listLinkColor"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) a { color: var(--cc-listLinkColor) !important; }
+/* 画像で描かれたアイコンの色は変えられない。SVG と文字のアイコンだけに効く */
+html[data-cc~="listIconColor"] :where(.recordlist-show-gaia, .recordlist-edit-gaia, .recordlist-remove-gaia, .recordlist-detail-gaia) { color: var(--cc-listIconColor) !important; }
+html[data-cc~="listIconColor"] :where(.recordlist-show-gaia, .recordlist-edit-gaia, .recordlist-remove-gaia, .recordlist-detail-gaia) svg { fill: var(--cc-listIconColor) !important; }
+html[data-cc~="listDateColor"] .cc-date { color: var(--cc-listDateColor) !important; }
+html[data-cc~="listNumberAlign"] .cc-number,
+html[data-cc~="listNumberAlign"] .cc-number > * { text-align: var(--cc-listNumberAlign) !important; }
+/* 0 件のときの文言。クラス名を確認できていないので、表の近くの候補を広めに拾う */
+html[data-cc~="listEmptyTextColor"] :where([class*="recordlist-norecord"], [class*="recordlist-empty"], [class*="recordlist-nodata"]) { color: var(--cc-listEmptyTextColor) !important; }
+
+/* ==== ボタン：副（ダイアログ内は、先に副を当ててから主・削除系で上書きする） ==== */
+html[data-cc~="btnSecondaryBg"] :where(.gaia-ui-actionmenu-cancel, .recordlist-cancel-button-gaia, .gaia-app-statusbar-action, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-cancel) { background: var(--cc-btnSecondaryBg) !important; }
+html[data-cc~="btnSecondaryText"] :where(.gaia-ui-actionmenu-cancel, .recordlist-cancel-button-gaia, .gaia-app-statusbar-action, .gaia-app-statusbar-action-label, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-cancel) { color: var(--cc-btnSecondaryText) !important; }
+html[data-cc~="btnSecondaryBorder"] :where(.gaia-ui-actionmenu-cancel, .recordlist-cancel-button-gaia, .gaia-app-statusbar-action, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-cancel) { border: 1px solid var(--cc-btnSecondaryBorder) !important; }
+html[data-cc~="btnSecondaryHoverBg"] :where(.gaia-ui-actionmenu-cancel, .recordlist-cancel-button-gaia, .gaia-app-statusbar-action, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-cancel):where(:hover) { background: var(--cc-btnSecondaryHoverBg) !important; }
+
+/* ==== ボタン：主（レコード追加・編集はアイコンなので、背景画像を消さないよう background-color だけ変える） ==== */
+html[data-cc~="btnPrimaryBg"] :where(.gaia-ui-actionmenu-save, .recordlist-save-button-gaia, .gaia-app-statusbar-assigneepopup-ok, .kintoneplugin-button-dialog-ok) { background: var(--cc-btnPrimaryBg) !important; }
+html[data-cc~="btnPrimaryText"] :where(.gaia-ui-actionmenu-save, .recordlist-save-button-gaia, .gaia-app-statusbar-assigneepopup-ok, .kintoneplugin-button-dialog-ok) { color: var(--cc-btnPrimaryText) !important; }
+html[data-cc~="btnPrimaryBorder"] :where(.gaia-ui-actionmenu-save, .recordlist-save-button-gaia, .gaia-app-statusbar-assigneepopup-ok, .kintoneplugin-button-dialog-ok) { border: 1px solid var(--cc-btnPrimaryBorder) !important; }
+html[data-cc~="btnPrimaryHoverBg"] :where(.gaia-ui-actionmenu-save, .recordlist-save-button-gaia, .gaia-app-statusbar-assigneepopup-ok, .kintoneplugin-button-dialog-ok):where(:hover) { background: var(--cc-btnPrimaryHoverBg) !important; }
+html[data-cc~="btnPrimaryBg"] :where(.gaia-argoui-app-menu-add, .gaia-argoui-app-menu-edit) { background-color: var(--cc-btnPrimaryBg) !important; }
+html[data-cc~="btnPrimaryHoverBg"] :where(.gaia-argoui-app-menu-add, .gaia-argoui-app-menu-edit):where(:hover) { background-color: var(--cc-btnPrimaryHoverBg) !important; }
+
+/* ==== ボタン：削除系（一覧の行の削除はアイコンなので、マウスを乗せたときだけ色を付ける） ==== */
+html[data-cc~="btnDangerBg"] .cc-danger { background: var(--cc-btnDangerBg) !important; }
+html[data-cc~="btnDangerText"] .cc-danger { color: var(--cc-btnDangerText) !important; }
+html[data-cc~="btnDangerBorder"] .cc-danger { border: 1px solid var(--cc-btnDangerBorder) !important; }
+html[data-cc~="btnDangerHoverBg"] .cc-danger:where(:hover) { background: var(--cc-btnDangerHoverBg) !important; }
+html[data-cc~="btnDangerHoverBg"] .recordlist-remove-gaia:where(:hover) { background-color: var(--cc-btnDangerHoverBg) !important; }
+
+/* ==== ボタン：共通（文字のあるボタンだけ。アイコンのボタンは形を変えない） ==== */
+html[data-cc~="btnRadius"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .recordlist-save-button-gaia, .recordlist-cancel-button-gaia, .gaia-app-statusbar-assigneepopup-ok, .gaia-app-statusbar-action, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .kintoneplugin-button-dialog-cancel, .cc-danger) { border-radius: var(--cc-btnRadius) !important; }
+html[data-cc~="btnFontSize"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .kintoneplugin-button-dialog-cancel, .cc-danger) { font-size: var(--cc-btnFontSize) !important; }
+html[data-cc~="btnFontWeight"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .gaia-app-statusbar-action-label, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .kintoneplugin-button-dialog-cancel, .cc-danger) { font-weight: var(--cc-btnFontWeight) !important; }
+html[data-cc~="btnPaddingX"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .kintoneplugin-button-normal, .cc-danger) { padding-left: var(--cc-btnPaddingX) !important; padding-right: var(--cc-btnPaddingX) !important; }
+html[data-cc~="btnPaddingY"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .kintoneplugin-button-normal, .cc-danger) { height: auto !important; line-height: 1.5 !important; padding-top: var(--cc-btnPaddingY) !important; padding-bottom: var(--cc-btnPaddingY) !important; }
+html[data-cc~="btnShadow"] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .gaia-app-statusbar-action, .ocean-ui-dialog .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .cc-danger) { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important; }
+html[data-cc~="btnDisabledBg"][data-cc] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .cc-danger):disabled { background: var(--cc-btnDisabledBg) !important; }
+html[data-cc~="btnDisabledText"][data-cc] :where(.gaia-ui-actionmenu-save, .gaia-ui-actionmenu-cancel, .button-simple-cybozu, .kintoneplugin-button-normal, .kintoneplugin-button-dialog-ok, .cc-danger):disabled { color: var(--cc-btnDisabledText) !important; }
+
+/* ==== 詳細画面の見出し（追加・編集画面にも当たる） ==== */
+html[data-cc~="labelTextColor"] .control-label-text-gaia { color: var(--cc-labelTextColor) !important; }
+html[data-cc~="labelFontSize"] .control-label-text-gaia { font-size: var(--cc-labelFontSize) !important; }
+html[data-cc~="labelFontWeight"] .control-label-text-gaia { font-weight: var(--cc-labelFontWeight) !important; }
+html[data-cc~="groupHeaderBg"] .group-label-gaia { background: var(--cc-groupHeaderBg) !important; }
+html[data-cc~="groupHeaderText"] .group-label-gaia { color: var(--cc-groupHeaderText) !important; }
+html[data-cc~="tableHeaderBg"] .subtable-label-gaia { background: var(--cc-tableHeaderBg) !important; }
+html[data-cc~="tableHeaderText"] :where(.subtable-label-gaia, .subtable-label-inner-gaia) { color: var(--cc-tableHeaderText) !important; }
+html[data-cc~="tableBorderColor"] :where(.subtable-gaia th, .subtable-gaia td) { border-color: var(--cc-tableBorderColor) !important; }
+html[data-cc~="requiredMarkColor"] .require-cybozu { color: var(--cc-requiredMarkColor) !important; }
+html[data-cc~="valueTextColor"] :where(.control-value-gaia, .control-value-content-gaia) { color: var(--cc-valueTextColor) !important; }

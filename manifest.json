@@ -1,0 +1,24 @@
+{
+  "manifest_version": 1,
+  "version": 3,
+  "type": "APP",
+  "name": {
+    "ja": "会社カラープラグイン",
+    "en": "Company Color Plugin"
+  },
+  "description": {
+    "ja": "アプリの画面を会社の色に合わせます。デモ用です。本番運用は自己責任でお願いします。",
+    "en": "Applies your company colors to an app. For demo use only; use in production at your own risk."
+  },
+  "icon": "image/icon.png",
+  "desktop": {
+    "js": ["js/keys.js", "js/desktop.js"],
+    "css": ["css/theme.css"]
+  },
+  "config": {
+    "html": "html/config.html",
+    "js": ["js/keys.js", "js/presets.js", "js/guide.js", "js/config.js"],
+    "css": ["css/config.css"],
+    "required_params": []
+  }
+}

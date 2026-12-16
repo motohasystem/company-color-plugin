@@ -1,0 +1,27 @@
+<div id="cc-root" class="cc-root">
+  <h2 class="cc-title">会社カラープラグイン</h2>
+  <p class="cc-lead">全 <strong id="cc-total"></strong> 項目のうち <strong id="cc-filled"></strong> 項目が入力されています。</p>
+  <p class="cc-note">デモ用です。本番運用は自己責任でお願いします。色見本をクリックすると、カラーパレットの色から選べます。</p>
+  <section class="cc-box">
+    <h3><label for="cc-preset">プリセットから選ぶ</label></h3>
+    <p>選ぶと、下の入力欄に値が入ります。「保存」を押すまで設定は変わりません。会社名とバナーの文言は、入力済みならそのまま残します。</p>
+    <select id="cc-preset"><option value="">選んでください</option></select>
+    <span id="cc-preset-status" role="status"></span>
+  </section>
+  <section class="cc-box">
+    <h3>AI と相談して設定ファイルを作る</h3>
+    <p>指示書をコピーして、ChatGPT や Claude などの AI に貼り付けてください。質問に答えていくと、設定ファイル（JSON）ができます。できたファイルは kinToys で読み込みます。</p>
+    <button type="button" id="cc-guide-copy" class="cc-button">指示書をコピー</button>
+    <span id="cc-guide-status" role="status"></span>
+    <textarea id="cc-guide-text" aria-label="AI への指示書" readonly hidden></textarea>
+  </section>
+  <form id="cc-form" novalidate>
+    <div id="cc-sections"></div>
+    <p id="cc-error" class="cc-error" role="alert"></p>
+    <div class="cc-actions">
+      <button type="button" id="cc-cancel" class="cc-button">キャンセル</button>
+      <button type="submit" class="cc-button cc-button-main">保存</button>
+    </div>
+  </form>
+  <div id="cc-picker" class="cc-picker" hidden></div>
+</div>
