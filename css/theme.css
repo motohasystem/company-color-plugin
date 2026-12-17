@@ -1,7 +1,7 @@
 /*
- * kintone 本体向けのセレクタは、すべてこのファイルに集める。
+ * Kintone 本体向けのセレクタは、すべてこのファイルに集める。
  *
- * - kintone のクラス名（*-gaia、*-cybozu など）は公式に保証されていない。更新で崩れたらここを直す
+ * - Kintone のクラス名（*-gaia、*-cybozu など）は公式に保証されていない。更新で崩れたらここを直す
  * - cc- で始まるクラスは js/desktop.js が付ける
  * - html[data-cc~="キー"] は「そのキーに値があるときだけ」の意味。値は --cc-キー に入っている
  * - :where() で詳細度をそろえているので、後ろに書いた規則が勝つ
@@ -20,7 +20,7 @@ html[data-cc~="listHeaderFontWeight"] :where(th.recordlist-header-cell-gaia, tab
 html[data-cc~="listStripeEnabled"][data-cc~="listRowOddBg"] :where(tr.recordlist-row-gaia:nth-child(odd), table.cc-list > tbody > tr:nth-child(odd)) > td { background: var(--cc-listRowOddBg) !important; }
 html[data-cc~="listStripeEnabled"][data-cc~="listRowEvenBg"] :where(tr.recordlist-row-gaia:nth-child(even), table.cc-list > tbody > tr:nth-child(even)) > td { background: var(--cc-listRowEvenBg) !important; }
 html[data-cc~="listRowHoverBg"][data-cc] :where(tr.recordlist-row-gaia:hover, table.cc-list > tbody > tr:hover) > td { background: var(--cc-listRowHoverBg) !important; }
-/* kintone の一覧に行の選択はないので、操作中（編集中・キーボードの位置）の行を「選択中」とみなす */
+/* Kintone の一覧に行の選択はないので、操作中（編集中・キーボードの位置）の行を「選択中」とみなす */
 html[data-cc~="listRowSelectedBg"][data-cc] :where(tr.recordlist-row-gaia:focus-within, table.cc-list > tbody > tr:focus-within) > td { background: var(--cc-listRowSelectedBg) !important; }
 html[data-cc~="listRowText"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { color: var(--cc-listRowText) !important; }
 html[data-cc~="listRowBorder"] :where(td.recordlist-cell-gaia, table.cc-list > tbody > tr > td) { border-bottom: 1px solid var(--cc-listRowBorder) !important; }

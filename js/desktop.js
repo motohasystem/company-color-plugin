@@ -70,7 +70,7 @@
 
   // ==== テーマ ====
   // html 要素に、値のあるキーの名前 (data-cc) と CSS 変数 (--cc-キー) を付ける。
-  // どこに当てるかは css/theme.css が決める。値のないキーの規則は効かず、kintone の標準の見た目が残る。
+  // どこに当てるかは css/theme.css が決める。値のないキーの規則は効かず、Kintone の標準の見た目が残る。
   const root = document.documentElement;
 
   const isUsable = ({ key, type, options }) => {
@@ -95,7 +95,7 @@
     root.setAttribute('data-cc', themeItems.map(({ key }) => key).join(' '));
   };
 
-  // 一覧の表・日付・数値のセルに自前のクラスを付ける。公式 API でセルを取るので、kintone のクラス名に頼らない
+  // 一覧の表・日付・数値のセルに自前のクラスを付ける。公式 API でセルを取るので、Kintone のクラス名に頼らない
   const DATE_TYPES = ['DATE', 'DATETIME', 'TIME', 'CREATED_TIME', 'UPDATED_TIME'];
   const NUMBER_TYPES = ['NUMBER', 'CALC'];
   const markList = (records) => {

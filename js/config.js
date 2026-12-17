@@ -169,7 +169,7 @@
       error.input.focus();
       return;
     }
-    // 空の項目は保存しない。コールバックを渡さなければ、保存後に kintone がプラグイン一覧へ戻す
+    // 空の項目は保存しない。コールバックを渡さなければ、保存後に Kintone がプラグイン一覧へ戻す
     const config = {};
     inputs.forEach((input, key) => {
       const value = input.value.trim();
